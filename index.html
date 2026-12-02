@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheep Ledger</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" role="banner">
+    <div class="site-header__brand">
+      <span class="site-header__logo" aria-hidden="true">🐑</span>
+      <span class="site-header__title">Sheep Ledger</span>
+    </div>
+    <nav class="site-header__actions" aria-label="Ledger actions">
+      <button id="btn-add-entry" class="btn btn--primary" type="button">+ Add Entry</button>
+      <button id="btn-export" class="btn btn--secondary" type="button">Export</button>
+      <button id="btn-import" class="btn btn--secondary" type="button">Import</button>
+      <input id="file-import" type="file" accept=".json" aria-label="Select JSON file to import" />
+      <button id="btn-sample" class="btn btn--ghost" type="button">Load Sample Data</button>
+    </nav>
+  </header>
+
+  <!-- ===== TOOLBAR ===== -->
+  <div class="toolbar" role="toolbar" aria-label="Filter and sort">
+    <div id="filter-toolbar" class="toolbar__filters" role="group" aria-label="Filter by risk level">
+      <button class="filter-pill filter-pill--active" data-filter="all" type="button">All</button>
+      <button class="filter-pill" data-filter="overdue" type="button">Overdue</button>
+      <button class="filter-pill" data-filter="urgent" type="button">Urgent</button>
+      <button class="filter-pill" data-filter="watch" type="button">Watch</button>
+      <button class="filter-pill" data-filter="safe" type="button">Safe</button>
+      <button class="filter-pill" data-filter="complete" type="button">Complete</button>
+      <button class="filter-pill" data-filter="missed" type="button">Missed</button>
+    </div>
+    <div class="toolbar__sort">
+      <button id="sort-toggle" class="btn btn--ghost btn--small" type="button">
+        Last safe date ↑
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="site-main" role="main">
+    <div id="ledger-grid" class="ledger-grid" aria-live="polite" aria-label="Ledger entries">
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <span id="footer-count" class="site-footer__count"></span>
+    <span class="site-footer__sep" aria-hidden="true">·</span>
+    <span id="footer-saved" class="site-footer__saved"></span>
+  </footer>
+
+  <!-- ===== ENTRY FORM MODAL ===== -->
+  <div id="form-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="form-modal-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <h2 id="form-modal-title" class="modal__title">Add Entry</h2>
+        <button class="modal__close" id="btn-modal-close" type="button" aria-label="Close form">&#x2715;</button>
+      </div>
+
+      <form id="entry-form" class="entry-form" novalidate>
+
+        <div class="form-field">
+          <label class="form-field__label" for="field-name">Name <span aria-hidden="true">*</span></label>
+          <input class="form-field__input" id="field-name" name="name" type="text" autocomplete="off"
+            placeholder="e.g. AWS Free Tier" />
+          <span class="form-field__error" id="err-name" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="field-provider">Provider <span aria-hidden="true">*</span></label>
+          <input class="form-field__input" id="field-provider" name="provider" type="text" autocomplete="off"
+            placeholder="e.g. Amazon Web Services" />
+          <span class="form-field__error" id="err-provider" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="field-category">Category <span aria-hidden="true">*</span></label>
+          <select class="form-field__select" id="field-category" name="category">
+            <option value="">&#8212; select &#8212;</option>
+            <option value="Trial">Trial</option>
+            <option value="VPS">VPS</option>
+            <option value="Credit">Credit</option>
+            <option value="Subscription">Subscription</option>
+            <option value="Hackathon">Hackathon</option>
+            <option value="API">API</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="form-field__error" id="err-category" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="field-notes">Notes</label>
+          <textarea class="form-field__textarea" id="field-notes" name="notes" rows="2"
+            placeholder="Optional details&#8230;"></textarea>
+        </div>
+
+        <div class="form-stages">
+          <div class="form-stages__header">
+            <h3 class="form-stages__title">Stages</h3>
+            <span class="form-field__error" id="err-stages" role="alert"></span>
+          </div>
+          <div id="stages-container" class="form-stages__list"></div>
+          <button id="btn-add-stage" class="btn btn--ghost btn--small" type="button">+ Add Stage</button>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn--primary" id="btn-form-save" type="submit">Save</button>
+          <button class="btn btn--ghost" id="btn-form-cancel" type="button">Cancel</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="sample-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

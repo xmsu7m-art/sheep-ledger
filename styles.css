@@ -239,12 +239,13 @@ h1, h2, h3 {
 
 .btn--ghost {
   background: transparent;
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  border: 1px solid var(--color-text-muted);
 }
 .btn--ghost:hover {
   background: var(--color-bg);
   color: var(--color-text);
+  border-color: var(--color-text);
 }
 
 .btn--danger {
@@ -268,12 +269,13 @@ h1, h2, h3 {
   font-weight: 600;
   border: 1px solid var(--color-border);
   background: transparent;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .filter-pill:hover {
   background: var(--color-bg);
+  border-color: var(--color-text-muted);
   color: var(--color-text);
 }
 
@@ -442,6 +444,8 @@ h1, h2, h3 {
   gap: 0;
   overflow-x: auto;
   padding-bottom: var(--space-xs);
+  /* prevent timeline from shrinking cards to nothing */
+  min-width: 0;
 }
 
 .stage-timeline__item {
@@ -449,7 +453,8 @@ h1, h2, h3 {
   flex-direction: column;
   align-items: center;
   flex: 1;
-  min-width: 60px;
+  /* wide enough for a short label; horizontal scroll handles overflow */
+  min-width: 72px;
   position: relative;
 }
 
@@ -504,6 +509,11 @@ h1, h2, h3 {
   color: var(--color-text-muted);
   word-break: break-word;
   line-height: 1.2;
+  /* Reserve two lines so dates stay on the same baseline regardless of label length */
+  min-height: calc(0.65rem * 1.2 * 2);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
 }
 
 .stage-timeline__item--next .stage-timeline__label {
@@ -516,6 +526,8 @@ h1, h2, h3 {
   color: var(--color-text-muted);
   text-align: center;
   font-family: var(--font-mono);
+  /* Align all date chips to the same top edge after the reserved label area */
+  white-space: nowrap;
 }
 
 /* --- ENTRY FORM / MODAL --- */
@@ -546,9 +558,14 @@ h1, h2, h3 {
   border-radius: var(--radius-lg);
   width: 100%;
   max-width: 640px;
+  /* Cap height so the panel never exceeds the viewport; contents scroll internally */
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
   box-shadow: 0 20px 60px rgba(0,0,0,0.2);
   animation: modal-in 0.2s ease-out;
   position: relative;
+  overflow: hidden;
 }
 
 .modal__header {
@@ -557,6 +574,7 @@ h1, h2, h3 {
   justify-content: space-between;
   padding: var(--space-lg);
   border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
 }
 
 .modal__title {
@@ -582,10 +600,28 @@ h1, h2, h3 {
 }
 
 .entry-form {
+  /* Scrollable body region */
+  overflow-y: auto;
+  flex: 1;
   padding: var(--space-lg);
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+}
+
+/* Sticky save/cancel footer inside the form */
+.form-actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--color-surface);
+  display: flex;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+  /* Pull out of the scrollable .entry-form to sit at panel bottom */
+  margin: 0 calc(var(--space-lg) * -1) calc(var(--space-lg) * -1);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 
 .form-field {
@@ -703,13 +739,6 @@ h1, h2, h3 {
 
 .stage-block__field-full {
   grid-column: 1 / -1;
-}
-
-.form-actions {
-  display: flex;
-  gap: var(--space-sm);
-  padding-top: var(--space-sm);
-  border-top: 1px solid var(--color-border);
 }
 
 /* --- EMPTY STATES --- */

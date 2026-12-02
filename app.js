@@ -173,7 +173,7 @@ function renderTimeline(stages) {
 
     const date = document.createElement('div');
     date.className = 'stage-timeline__date';
-    date.textContent = stage.date;
+    date.textContent = formatDate(stage.date);
 
     item.appendChild(dot);
     item.appendChild(label);
@@ -350,11 +350,20 @@ function renderFooter() {
   const countEl = document.getElementById('footer-count');
   const savedEl = document.getElementById('footer-saved');
 
-  const n = entries.length;
-  countEl.textContent = `${n} entr${n === 1 ? 'y' : 'ies'}`;
+  const total = entries.length;
+
+  if (total === 0) {
+    countEl.textContent = '0 entries';
+  } else if (filter !== 'all') {
+    const filtered = applyFilterAndSort(entries, filter, sortAsc);
+    const shown = filtered.length;
+    countEl.textContent = `Showing ${shown} of ${total} entr${total === 1 ? 'y' : 'ies'}`;
+  } else {
+    countEl.textContent = `${total} entr${total === 1 ? 'y' : 'ies'}`;
+  }
 
   if (lastSaved) {
-    savedEl.textContent = `Saved ${lastSaved.toLocaleTimeString()}`;
+    savedEl.textContent = `· Saved ${lastSaved.toLocaleTimeString()}`;
   } else {
     savedEl.textContent = '';
   }

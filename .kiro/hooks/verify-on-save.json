@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Syntax-check JS files after save",
+      "trigger": "PostFileSave",
+      "description": "Runs node --check on app.js and sample-data.js after any file edit to catch syntax errors early",
+      "matcher": "(app\\.js|sample-data\\.js)$",
+      "action": {
+        "type": "command",
+        "command": "node --check /home/hatch/workspace/kiroween/sheep-ledger/app.js && node --check /home/hatch/workspace/kiroween/sheep-ledger/sample-data.js && echo 'Syntax OK: app.js and sample-data.js'",
+        "timeout": 15
+      }
+    }
+  ]
+}

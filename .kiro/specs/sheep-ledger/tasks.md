@@ -81,3 +81,10 @@ Tasks are ordered by dependency. Each group must be complete before the next gro
 - [x] **T-38** Confirm that `loadEntries` handles corrupt localStorage gracefully (falls back to `[]` and does not throw).
 - [x] **T-39** Confirm that the filter + sort pipeline covers the edge cases: all entries complete, all entries overdue, mixed pending/null-safe-date entries.
 - [x] **T-40** Final pass: remove any `console.log` debug statements, verify the app works with localStorage cleared, and confirm all six sample entries load with varied risk levels.
+
+---
+
+## Group 9 — QA fix pass (2026-12-03)
+
+- [x] **T-41** Seed the sample ledger automatically on first run: when the `sheep-ledger-entries` key is absent from `localStorage`, load the sample entries (deep clone, re-generated IDs) and persist them, so a first-time visitor sees the dashboard instead of an empty state. A present-but-empty key (user deleted everything) must not reseed, and existing data must never be overwritten.
+- [x] **T-42** Make the Urgent sample weekday-stable: change sample-002's next pending stage to deadline `_d(5)` with `leadTimeDays: 2` (and its following stage to `_d(7)`), so the last safe date lands 1–3 days out on every starting weekday. The previous `_d(4)` / 3-business-day combination produced Overdue on Thursday–Saturday starts. Verified with a seven-weekday sweep asserting all six risk levels.

@@ -964,8 +964,18 @@ let sortAsc   = true;
 let editingId = null;
 
 function init() {
+  let firstRun = false;
+  try {
+    firstRun = localStorage.getItem(LS_KEY) === null;
+  } catch (_) {
+    firstRun = false;
+  }
   entries = loadEntries();
   wireEvents();
+  if (firstRun) {
+    loadSampleData();
+    return;
+  }
   re_render();
 }
 

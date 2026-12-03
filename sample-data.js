@@ -46,7 +46,7 @@ const SAMPLE_ENTRIES = [
   },
 
   // Entry 2 — URGENT
-  // Next pending stage deadline in 4 days; lead time 3 bd → LSD is 1–2 days away (≤3).
+  // Next pending stage deadline in 5 days; lead time 2 bd → LSD is 1–3 days away (≤3) on every weekday.
   {
     id: 'sample-002',
     name: 'DigitalOcean Free VPS',
@@ -64,14 +64,14 @@ const SAMPLE_ENTRIES = [
       {
         id: 'sample-002-s2',
         label: 'Deploy Droplet',
-        date: _d(4),
+        date: _d(5),
         status: 'pending',
-        leadTimeDays: 3
+        leadTimeDays: 2
       },
       {
         id: 'sample-002-s3',
         label: 'Verify SSH access',
-        date: _d(6),
+        date: _d(7),
         status: 'pending',
         leadTimeDays: 1
       },
